@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Presente Especial</title>
+    <style>
+        /* CSS - Estilos e Animações */
+        :root {
+            --dourado: #D4AF37;
+            --azul-escuro: #1A2F4B;
+            --transicao: all 0.5s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* Estrutura de Telas */
+        .tela {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .ativa {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* TELA 1: INICIAL */
+        #tela-inicial {
+            background-image: url('capa.png');
+            background-size: contain; /* Garante que a pessoa apareça de corpo todo */
+            background-color: #000;
+        }
+
+        .titulo-inicial {
+            color: var(--dourado);
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            padding: 0 20px;
+        }
+
+        /* Botão Seta */
+        .btn-start {
+            background-color: var(--azul-escuro);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulsar 1.5s infinite;
+            box-shadow: 0 0 15px rgba(26, 47, 75, 0.5);
+        }
+
+        .seta {
+            width: 0; 
+            height: 0; 
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 20px solid #fff;
+            margin-left: 5px;
+        }
+
+        /* FUNDO PADRÃO APÓS START */
+        .fundo-padrao {
+            background-image: url('c.png');
+            background-size: cover;
+        }
+
+        /* MENU INTERATIVO */
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .icon-link {
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            transition: transform 0.3s ease;
+            animation: pulsar 2s infinite;
+        }
+
+        .icon-link img {
+            width: 90px;
+            height: auto;
+            display: block;
+        }
+
+        /* TELA WHATSAPP */
+        #tela-whatsapp {
+            background-image: url('p.png');
+            background-size: cover;
+        }
+
+        /* TELA CARTA/CONVITE */
+        #tela-carta {
+            background-image: url('convite.png');
+            background-size: contain;
+        }
+
+        /* Botões de Ação Sutil */
+        .btn-confirmar {
+            padding: 12px 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--azul-escuro);
+            border: 1px solid var(--dourado);
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            animation: pulsar 2.5s infinite;
+        }
+
+        .btn-voltar {
+            position: absolute;
+            bottom: 40px;
+            background: rgba(26, 47, 75, 0.7);
+            color: #fff;
+            border: 1px solid var(--dourado);
+            padding: 8px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+
+        /* Animação Pulsar */
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musica" src="b.mp3" loop></audio>
+
+    <section id="tela-inicial" class="tela ativa">
+        <h1 class="titulo-inicial">Clique para avançar</h1>
+        <button class="btn-start" onclick="iniciar()">
+            <div class="seta"></div>
+        </button>
+    </section>
+
+    <section id="tela-menu" class="tela fundo-padrao">
+        <div class="menu-grid">
+            <button class="icon-link" onclick="window.open('https://maps.app.goo.gl/TrHHZstpDGpBzMAA6?g_st=iw', '_blank')">
+                <img src="3.png" alt="Localização">
+            </button>
+            
+            <button class="icon-link" onclick="mudarTela('tela-whatsapp')">
+                <img src="1.png" alt="WhatsApp">
+            </button>
+
+            <button class="icon-link" onclick="mudarTela('tela-carta')">
+                <img src="2.png" alt="Carta">
+            </button>
+        </div>
+    </section>
+
+    <section id="tela-whatsapp" class="tela">
+        <a href="https://w.app/q5qcjg" target="_blank" class="btn-confirmar">Confirmar Presença</a>
+        <button class="btn-voltar" onclick="mudarTela('tela-menu')">Voltar</button>
+    </section>
+
+    <section id="tela-carta" class="tela">
+        <button class="btn-voltar" onclick="mudarTela('tela-menu')">Voltar ao Menu</button>
+    </section>
+
+    <script>
+        const musica = document.getElementById('musica');
+
+        function iniciar() {
+            // Toca o áudio (necessário interação do usuário)
+            musica.play().catch(e => console.log("Áudio bloqueado pelo navegador até interação."));
+            mudarTela('tela-menu');
+        }
+
+        function mudarTela(id) {
+            // Esconde todas as telas
+            document.querySelectorAll('.tela').forEach(t => {
+                t.classList.remove('ativa');
+            });
+            // Mostra a tela selecionada
+            const destino = document.getElementById(id);
+            destino.style.display = 'flex';
+            setTimeout(() => {
+                destino.classList.add('ativa');
+            }, 10);
+        }
+    </script>
+</body>
+</html>
